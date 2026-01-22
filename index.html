@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>介護記録サポート - TRAN VI LINH</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>🏥 介護記録</h1>
+                <div class="header-actions">
+                    <button class="icon-btn" id="settingsBtn" title="設定">⚙️</button>
+                    <button class="icon-btn" id="darkModeBtn" title="ダークモード">🌙</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="categories">
+            <div class="category-pills">
+                <button class="category-pill active" data-category="食事">🍚 食事</button>
+                <button class="category-pill" data-category="排泄">🚻 排泄</button>
+                <button class="category-pill" data-category="入浴">🛁 入浴</button>
+                <button class="category-pill" data-category="服薬">💊 服薬</button>
+                <button class="category-pill" data-category="水分補給">💧 水分</button>
+                <button class="category-pill" data-category="体調">❤️ 体調</button>
+                <button class="category-pill" data-category="事故・異常">⚠️ 事故</button>
+                <button class="category-pill" data-category="その他">📋 その他</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab active" data-tab="vocab">📝 単語</button>
+                <button class="tab" data-tab="grammar">📋 文例</button>
+            </div>
+            <div class="items-container" id="itemsList"></div>
+        </div>
+
+        <div class="editor-section">
+            <div class="editor-header">✍️ 作成エリア</div>
+            <textarea class="editor-textarea" id="editorText" placeholder="選択した内容がここに表示されます"></textarea>
+            <div class="editor-actions">
+                <button class="btn btn-copy" id="copyBtn">📋 コピー</button>
+                <button class="btn btn-clear" id="clearBtn">🗑️ クリア</button>
+                <button class="btn btn-add" id="addBtn">＋ 追加</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">新しい項目を追加</div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">カテゴリ *</label>
+                    <select class="form-select" id="addCategory">
+                        <option value="食事">🍚 食事</option>
+                        <option value="排泄">🚻 排泄</option>
+                        <option value="入浴">🛁 入浴</option>
+                        <option value="服薬">💊 服薬</option>
+                        <option value="水分補給">💧 水分補給</option>
+                        <option value="体調">❤️ 体調</option>
+                        <option value="事故・異常">⚠️ 事故・異常</option>
+                        <option value="その他">📋 その他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">タイプ *</label>
+                    <select class="form-select" id="addType">
+                        <option value="vocab">単語</option>
+                        <option value="grammar">文例</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">日本語 *</label>
+                    <input type="text" class="form-input" id="addJp" placeholder="全量摂取">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ふりがな</label>
+                    <input type="text" class="form-input" id="addFurigana" placeholder="ぜんりょうせっしゅ">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nghĩa tiếng Việt *</label>
+                    <input type="text" class="form-input" id="addMeaning" placeholder="Ăn hết phần">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">例文（介護記録形式）*</label>
+                    <textarea class="form-textarea" id="addExample" placeholder="昼食を全量摂取しました。"></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-clear" id="cancelAddBtn">キャンセル</button>
+                <button class="btn btn-copy" id="saveAddBtn">💾 保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">設定</div>
+            <div class="modal-body">
+                <div class="settings-item">
+                    <div class="settings-label">データリセット</div>
+                    <div class="settings-description">追加したすべてのデータを削除します（デフォルトデータは残ります）</div>
+                    <button class="btn btn-clear" id="resetBtn" style="width: 100%;">🗑️ リセット</button>
+                </div>
+                <div class="copyright">
+                    <strong>介護記録サポート</strong><br>
+                    © 2025 TRAN VI LINH<br>
+                    All Rights Reserved
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-copy" id="closeSettingsBtn" style="grid-column: 1 / -1;">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Load JavaScript files -->
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
